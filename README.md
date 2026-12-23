@@ -65,7 +65,7 @@ This lab shows why STP picked one link, then changes the port cost on a non-root
                     └────────────────────┘
 ```
 
-> 📸 `![Topology](images/topology.png)`
+![Topology](images/topology.png)
 
 | Device | Model | Bridge Priority | Bridge MAC | Role |
 |--------|-------|:---------------:|------------|------|
@@ -121,7 +121,7 @@ Fa0/24           Desg FWD 19        128.24   P2p
 - 👑 `This bridge is the root` confirms Switch0 is the root bridge.
 - 🟢 **All ports on the root bridge are Designated / Forwarding.** The root never blocks a port.
 
-> 📸 `![Stage 1](images/01-switch0-root.png)`
+![Stage 1](images/01-switch0-root.png)
 
 ---
 
@@ -158,7 +158,7 @@ Fa0/24           Altn BLK 19        128.24   P2p      <-- 🔴 alternate (blocke
 
 > 💬 **Annotation in the lab:** *"Now I change the interface 24 cost."*
 
-> 📸 `![Stage 2](images/02-switch1-before.png)`
+![Stage 2](images/02-switch1-before.png)
 
 ---
 
@@ -181,7 +181,7 @@ Building configuration...
 
 > 💬 **Annotation in the lab:** *"Now I change the cost and you can see."*
 
-> 📸 `![Stage 3](images/03-cost-change.png)`
+![Stage 3](images/03-cost-change.png)
 
 ---
 
@@ -216,7 +216,7 @@ Fa0/24           Root FWD 18        128.24   P2p      <-- ✅ now root port
 
 > 💬 **Annotation in the lab:** *"Now you can see the root FWD is Fa0/24."*
 
-> 📸 `![Stage 4](images/04-switch1-after.png)`
+![Stage 4](images/04-switch1-after.png)
 
 ---
 
@@ -321,6 +321,14 @@ Switch1(config-if)# no spanning-tree cost
 - [ ] Fix the **root bridge** with `spanning-tree vlan 1 priority 4096`
 - [ ] **EtherChannel** to use both links at once
 - [ ] **Rapid PVST+** and **PortFast**
+
+---
+
+## 📸 Screenshots
+
+**Switch0 still root**
+
+![Switch0 still root](images/05-switch0-still-root.png)
 
 ---
 
